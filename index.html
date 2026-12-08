@@ -23,7 +23,7 @@ developer, HTML"
     <link rel="stylesheet" href="css/styles.css" />
   </head>
   <body>
-    <header>
+    <header id="top">
       <canvas id="logo" width="120" height="120">Dile's logo</canvas>
       <h1>Dilayehu Dessalegn</h1>
       <img
@@ -58,13 +58,13 @@ developer, HTML"
           Close
         </button>
       </dialog>
-      <nav>
-        <a href="#about">About</a><a href="#skills">Skills</a>
-        <a href="#projects">Projects</a> <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-        <a href="projects.html">All Projects</a>
-      </nav>
     </header>
+    <nav>
+      <a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a> <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <a href="projects.html">All Projects</a>
+    </nav>
     <main>
       <section id="about">
         <h2>About Me</h2>
@@ -233,7 +233,7 @@ developer, HTML"
       <section id="projects">
         <h2>Projects</h2>
         <article>
-          <h3>Weather App</h3>
+          <h3>Weather App<span class="badge">New</span></h3>
           <img
             src="images/weather.png"
             alt="Screenshot of weather app showing addis ababas weather"
@@ -645,5 +645,6 @@ developer, HTML"
         ctx2.fillText(skills[i], x, 145);
       }
     </script>
+    <a href="#top" class="back-to-top">↑ Top</a>
   </body>
 </html>
