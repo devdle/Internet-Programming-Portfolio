@@ -4,13 +4,24 @@
 
 /* ---------- Colour Palette ----------*/
 :root {
-  --Primary: #176b68;
-  --Dark: #243238;
-  --Accent: hsl(16, 85%, 58%);
-  --Light: #f3f7f6;
-  --Secondary: #64777a;
-  --Border: #d5e1df;
-  --radius: 0.5rem;
+  --Primary: #269f9a;
+  --Primary-hover: #1d807c;
+  --primary-dark: #091e3a;
+  --Dark: #e4e9f0;
+  --Accent: hsl(16, 85%, 62%);
+  --Light: #0f1722;
+  --Secondary: #a9b6c6;
+  --Secondary-btn: #46586b;
+  --Secondary-btn-hover: #576c82;
+  --Surface: #1b2635;
+  --Surface-hover: #233144;
+  --Surface-alt: #223042;
+  --Border: #2c3a4d;
+  --Overlay: rgba(15, 23, 34, 0.9);
+  --Glow: #3a2e17;
+  --Footer-bg: #0b111a;
+  --Backdrop: rgba(5, 10, 18, 0.75);
+  --Code-bg: #0b111a;
 }
 
 /* ---------- Reset ---------- */
@@ -146,11 +157,11 @@ pre {
 }
 
 .btn-secondary {
-  background-color: var(--Secondary);
+  background-color: var(--Secondary-btn);
 }
 
 .card {
-  background-color: white;
+  background-color: var(--Surface);
   padding: 1rem 1.5rem;
   margin: 1rem 0;
   border: solid var(--Border);
@@ -166,7 +177,7 @@ pre {
 
 #contact {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.88)),
+    linear-gradient(var(--Overlay), var(--Overlay)),
     url("../images/contact-bg.jpg");
   background-size: cover;
   background-position: center;
@@ -211,6 +222,8 @@ input[type="date"],
 select,
 textarea {
   border: 2px solid var(--Primary);
+  background-color: var(--Surface);
+  color: var(--Dark);
   font-family: inherit;
   font-size: 1rem;
   padding: 0.4rem;
@@ -303,11 +316,11 @@ a:active {
 
 /* Darken the primary button on hover */
 .btn:hover {
-  background-color: #10514f;
+  background-color: var(--Primary-hover);
 }
 
 .btn-secondary:hover {
-  background-color: #4d6063;
+  background-color: var(--Secondary-btn-hover);
 }
 
 /* Highlight the first item in ordered lists */
@@ -317,7 +330,7 @@ ol li:first-child {
 
 /* Change card background when hovered */
 .card:hover {
-  background-color: hsl(165, 20%, 98%);
+  background-color: var(--Surface-hover);
 }
 
 /* ---------- Tables ---------- */
@@ -325,12 +338,12 @@ ol li:first-child {
 table {
   border-collapse: collapse;
   margin: 1rem 0;
-  background-color: white;
+  background-color: var(--Surface);
 }
 
 th,
 td {
-  border: 1px solid #c5d0de;
+  border: 1px solid var(--Border);
   padding: 0.5rem 0.75rem;
 }
 
@@ -341,7 +354,7 @@ caption {
 
 /* Shade every even table row */
 tbody tr:nth-child(even) {
-  background-color: #eaf1f0;
+  background-color: var(--Surface-alt);
 }
 
 /* ---------- Lists ---------- */
@@ -362,7 +375,11 @@ aside {
 aside {
   border-left: 6px solid var(--Accent);
   /* Soft radial glow from the top-left corner */
-  background-image: radial-gradient(circle at top left, #fff0e9, white 70%);
+  background-image: radial-gradient(
+    circle at top left,
+    var(--Glow),
+    var(--Surface) 70%
+  );
 }
 
 /* ---------- Media ---------- */
@@ -421,15 +438,21 @@ header .btn {
 /* ---------- Footer ---------- */
 
 footer {
-  background-color: var(--Dark);
+  background-color: var(--Footer-bg);
   color: rgba(255, 255, 255, 0.8);
 }
 
 /* ---------- Dialog ---------- */
 
+dialog {
+  background-color: var(--Surface);
+  color: var(--Dark);
+  border: 1px solid var(--Border);
+}
+
 /* Blue-green tinted overlay behind an open dialog */
 dialog::backdrop {
-  background-color: rgba(16, 63, 70, 0.6);
+  background-color: var(--Backdrop);
 }
 
 /* ---------- Image Opacity ---------- */
@@ -464,8 +487,8 @@ Chapter 3 Part II
 }
 
 pre {
-  background-color: #22313f;
-  color: #e4e9f0;
+  background-color: var(--Code-bg);
+  color: var(--Code-text);
   padding: 1rem;
   overflow: auto;
 }
@@ -473,7 +496,7 @@ pre {
 body > nav {
   position: sticky;
   top: 0;
-  background-color: #0b2d55;
+  background-color: var(--primary-dark);
   text-align: center;
   padding: 0.5rem;
 }
@@ -519,8 +542,8 @@ a.back-to-top {
   width: 90%;
   max-width: 420px;
   padding: 2rem;
-  background-color: white;
-  border: 1px solid #d5dde8;
+  background-color: var(--Surface);
+  border: 1px solid var(--Border);
   text-align: center;
   border-radius: var(--radius);
 }
@@ -555,7 +578,7 @@ header img {
 .contact-links p {
   margin: 0;
   padding: 0.4rem 0.8rem;
-  background-color: white;
+  background-color: var(--Surface);
   border: 1px solid var(--Border);
   border-radius: var(--radius);
 }
@@ -593,4 +616,93 @@ dl {
 
 dd {
   margin-left: 0;
+}
+
+/* ---------- Lab 26: Responsive design ---------- */
+img {
+  max-width: 100%;
+  height: auto;
+}
+fieldset {
+  min-width: 0;
+}
+select,
+textarea {
+  max-width: 100%;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  header {
+    flex-direction: column;
+  }
+  .hero-text,
+  .hero-text h1,
+  .hero-text .tagline {
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .project-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .screenshot {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+  section,
+  aside {
+    padding: 1rem;
+  }
+  nav a {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+  footer {
+    flex-direction: column;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --Primary: #176b68;
+    --Primary-hover: #10514f;
+    --primary-dark: #0b2d55;
+    --Dark: #243238;
+    --Accent: hsl(16, 85%, 58%);
+    --Light: #f3f7f6;
+    --Secondary: #64777a;
+    --Secondary-btn: #64777a;
+    --Secondary-btn-hover: #4d6063;
+    --Surface: #ffffff;
+    --Surface-hover: hsl(165, 20%, 98%);
+    --Surface-alt: #eaf1f0;
+    --Border: #d5e1df;
+    --Overlay: rgba(255, 255, 255, 0.88);
+    --Glow: #fff0e9;
+    --Footer-bg: #243238;
+    --Backdrop: rgba(16, 63, 70, 0.6);
+    --Code-bg: #22313f;
+    --Code-text: #e4e9f0;
+    --radius: 0.5rem;
+  }
+  mark {
+    color: var(--Dark);
+  }
+}
+
+@media (pointer: coarse) {
+  .btn,
+  nav a {
+    min-height: 44px;
+  }
 }
