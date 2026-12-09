@@ -2,14 +2,16 @@
    Portfolio stylesheet — Dilayehu Dessalegn
    ========================================== */
 
-/* ---------- Colour Palette ----------
-   Primary:   #176B68 (deep teal)
-   Dark:      #243238 (charcoal)
-   Accent:    hsl(16, 85%, 58%) (coral)
-   Light:     #F3F7F6 (off-white)
-   Secondary: #64777A (muted grey)
-   Border:    #D5E1DF (soft grey)
---------------------------------------- */
+/* ---------- Colour Palette ----------*/
+:root {
+  --Primary: #176b68;
+  --Dark: #243238;
+  --Accent: hsl(16, 85%, 58%);
+  --Light: #f3f7f6;
+  --Secondary: #64777a;
+  --Border: #d5e1df;
+  --radius: 0.5rem;
+}
 
 /* ---------- Reset ---------- */
 
@@ -19,8 +21,8 @@
 
 body {
   margin: 0; /* Remove the browser's default 8px margin */
-  background-color: #f3f7f6;
-  color: #243238;
+  background-color: var(--Light);
+  color: var(--Dark);
   font-family: "Poppins", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.6; /* Improves readability */
@@ -79,7 +81,7 @@ h3 {
 }
 
 h1 {
-  color: #176b68;
+  color: var(--Primary);
   text-align: center;
   font-size: 2.5rem;
   font-weight: 700;
@@ -87,7 +89,7 @@ h1 {
 }
 
 h2 {
-  color: rgb(23, 107, 104);
+  color: var(--Primary);
   font-size: 1.8rem;
   text-transform: uppercase;
   letter-spacing: 2px;
@@ -95,7 +97,7 @@ h2 {
 }
 
 h3 {
-  color: hsl(178, 65%, 25%);
+  color: var(--Secondary);
   font-size: 1.2rem;
 }
 
@@ -106,7 +108,7 @@ mark {
 /* ---------- Links ---------- */
 
 a {
-  color: #176b68;
+  color: var(--Primary);
   text-decoration: none;
 }
 
@@ -115,7 +117,7 @@ a {
 .tagline {
   text-align: center;
   font-size: 1.2rem;
-  color: #64777a;
+  color: var(--Secondary);
   letter-spacing: 1px;
 }
 
@@ -132,7 +134,7 @@ pre {
 /* ---------- Buttons and Cards ---------- */
 
 .btn {
-  background-color: #176b68;
+  background-color: var(--Primary);
   color: white;
   font-family: inherit;
   font-size: 1rem;
@@ -140,22 +142,24 @@ pre {
   cursor: pointer;
   padding: 0.6rem 1.2rem;
   margin: 0.5rem 0.25rem 0 0;
+  border-radius: var(--radius);
 }
 
 .btn-secondary {
-  background-color: #64777a;
+  background-color: var(--Secondary);
 }
 
 .card {
   background-color: white;
   padding: 1rem 1.5rem;
   margin: 1rem 0;
-  border: solid #d5e1df;
+  border: solid var(--Border);
   border-width: 1px 1px 1px 4px;
+  border-radius: var(--radius);
 }
 
 .card > p {
-  color: #64777a;
+  color: var(--Secondary);
 }
 
 /* ---------- Contact Section ---------- */
@@ -178,14 +182,14 @@ nav a {
   display: inline-block;
   padding: 0.5rem 1rem;
   margin: 0.25rem;
-  border: 2px solid #176b68;
+  border: 2px solid var(--Primary);
 }
 
 /* ---------- Combinators ---------- */
 
 /* Child selector: paragraphs directly inside cards */
 .card > p {
-  color: #64777a;
+  color: var(--Secondary);
 }
 
 /* Adjacent sibling: first paragraph after a heading */
@@ -206,7 +210,7 @@ input[type="number"],
 input[type="date"],
 select,
 textarea {
-  border: 2px solid #176b68;
+  border: 2px solid var(--Primary);
   font-family: inherit;
   font-size: 1rem;
   padding: 0.4rem;
@@ -215,7 +219,7 @@ textarea {
 fieldset {
   margin: 0 0 1rem;
   padding: 1rem;
-  border: 2px solid #d5e1df;
+  border: 2px solid var(--Border);
 }
 
 abbr[title] {
@@ -261,7 +265,7 @@ a[download]::before {
 /* Decorative accent before section headings */
 h2::before {
   content: "// ";
-  color: hsl(16, 85%, 58%);
+  color: var(--Accent);
 }
 
 /* Emphasize the first line after a section heading */
@@ -279,20 +283,20 @@ a[href$=".html"]::after {
 /* LVHA order: Link, Visited, Hover, Active */
 
 a:link {
-  color: #176b68;
+  color: var(--Primary);
 }
 
 a:visited {
-  color: #76518c;
+  color: var(--Secondary);
 }
 
 a:hover {
-  color: hsl(16, 85%, 45%);
+  color: var(--Accent);
   text-decoration: underline;
 }
 
 a:active {
-  color: #a43d35;
+  color: var(--Dark);
 }
 
 /* ---------- Hover Effects ---------- */
@@ -356,8 +360,7 @@ aside {
 
 /* Decorative coral border on the left */
 aside {
-  border-left: 6px solid hsl(16, 85%, 58%);
-
+  border-left: 6px solid var(--Accent);
   /* Soft radial glow from the top-left corner */
   background-image: radial-gradient(circle at top left, #fff0e9, white 70%);
 }
@@ -411,14 +414,14 @@ nav a:hover {
 
 /* Coral call-to-action button in the header */
 header .btn {
-  background-color: hsl(16, 85%, 58%);
-  color: #243238;
+  background-color: var(--Accent);
+  color: var(--Light);
 }
 
 /* ---------- Footer ---------- */
 
 footer {
-  background-color: #243238;
+  background-color: var(--Dark);
   color: rgba(255, 255, 255, 0.8);
 }
 
@@ -478,8 +481,8 @@ a.back-to-top {
   position: fixed;
   bottom: 1.5rem;
   right: 1.5rem;
-  background-color: hsl(37, 91%, 55%);
-  color: #22313f;
+  background-color: var(--Accent);
+  color: var(--Light);
   padding: 0.5rem 1rem;
   font-weight: 600;
 }
@@ -491,8 +494,8 @@ a.back-to-top {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  background-color: hsl(37, 91%, 55%);
-  color: #22313f;
+  background-color: var(--Accent);
+  color: var(--Light);
   font-size: 0.75rem;
   padding: 0.2rem 0.6rem;
   border-radius: 1rem;
@@ -519,6 +522,7 @@ a.back-to-top {
   background-color: white;
   border: 1px solid #d5dde8;
   text-align: center;
+  border-radius: var(--radius);
 }
 
 /* ---------- Lab 23: Flexbox ---------- */
@@ -552,7 +556,8 @@ header img {
   margin: 0;
   padding: 0.4rem 0.8rem;
   background-color: white;
-  border: 1px solid #d5dde8;
+  border: 1px solid var(--Border);
+  border-radius: var(--radius);
 }
 
 .skill-level {
